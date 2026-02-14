@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | For Zikhy</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --bg-dark: #0f0c0d;
+            --accent-red: #9e001c;
+            --accent: #9e001c;
+            --glow-pink: #ff4d6d;
+            --text-gold: #f5d3a1;
+            --text-dim: #d3baba;
+            --text-main: #f5d3a1;
+        }
+
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-dim);
+            overflow-x: hidden;
+        }
+
+        /* ===== BACKGROUND HATI ===== */
+        #heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: var(--accent-red);
+            opacity: 0.5;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+
+        /* ===== LOCK SCREEN ===== */
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1a0a0c 0%, #000 100%);
+            z-index: 10000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 24px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .heart-pulse {
+            display: inline-block;
+            color: var(--accent);
+            font-size: 2.5rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .input-group {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        input#password-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--accent);
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            outline: none;
+        }
+
+        .unlock-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            background: var(--accent);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .unlock-btn:hover {
+            background: var(--glow-pink);
+            transform: scale(1.02);
+        }
+
+        #error-msg {
+            color: var(--accent);
+            display: none;
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== ENVELOPE OVERLAY ===== */
+        #envelope-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9998;
+            transition: opacity 0.8s ease;
+        }
+
+        .envelope {
+            width: 150px;
+            height: 100px;
+            background: var(--accent);
+            position: relative;
+            cursor: pointer;
+            border-radius: 0 0 5px 5px;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            top: -75px;
+            left: 0;
+            border-left: 75px solid transparent;
+            border-right: 75px solid transparent;
+            border-bottom: 75px solid var(--accent);
+        }
+
+        .envelope span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            z-index: 10;
+            font-weight: bold;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        #main-content-wrapper {
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1.shimmer-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--text-gold);
+            text-shadow: 0 0 20px rgba(245, 211, 161, 0.4);
+            margin-bottom: 1rem;
+        }
+
+        /* Moment Section */
+        .moment-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .moment {
+            display: flex;
+            align-items: center;
+            margin-bottom: 80px;
+            gap: 40px;
+        }
+
+        .moment:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .photo-frame {
+            flex: 1.2;
+            background: #1a1a1a;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--text-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .photo-frame:hover {
+            transform: scale(1.02);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .text-content {
+            flex: 1;
+        }
+
+        .text-content h3 {
+            color: var(--text-gold);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Typing Container */
+        #typing-container {
+            text-align: left;
+            padding: 50px 30px;
+            max-width: 700px;
+            margin: 50px auto;
+            background: rgba(158, 0, 28, 0.05);
+            border-radius: 20px;
+            border-left: 4px solid var(--accent);
+        }
+
+        #typing-text {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid rgba(245, 211, 161, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .moment, .moment:nth-child(even) {
+                flex-direction: column;
+                text-align: center;
+            }
+            h1.shimmer-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="heart-container"></div>
+
+    <div id="lock-screen">
+        <div class="glass-card">
+            <div class="lock-icon"><span class="heart-pulse">❤</span></div>
+            <h2>For Zikhy</h2>
+            <p>Masukkan tahun pertama kali kita bertemu</p>
+            <div class="input-group">
+                <input type="password" id="password-input" placeholder="Tahun (YYYY)">
+            </div>
+            <button class="unlock-btn" onclick="checkPassword()">BUKA SEKARANG</button>
+            <p id="error-msg">Tahunnya salah, coba ingat lagi... ❤</p>
+        </div>
+    </div>
+
+    <div id="envelope-overlay">
+        <div class="envelope" onclick="openEnvelope()"><span>Tap</span></div>
+    </div>
+
+    <div id="main-content-wrapper">
+        <header>
+            <div class="header-content">
+                <p>TO MY DEAREST FRIEND, ZIKHY</p>
+                <h1 class="shimmer-title">Happy Valentine's Day</h1>
+                <p>Mari menengok sebentar perjalanan kita...</p>
+            </div>
+        </header>
+
+        <div class="moment-container">
+            <div class="moment">
+                <div class="photo-frame">
+                    <img src="1000191096.jpg" alt="Petualangan Berdua" onerror="this.src='https://via.placeholder.com/600x300?text=Foto+Petualangan'">
+                </div>
+                <div class="text-content">
+                    <h3>The Beginning</h3>
+                    <p>Momen-momen awal yang penuh warna. Dari sini semua cerita seru kita dimulai, menjelajahi map-map baru tanpa rasa takut (atau mungkin sedikit takut?).</p>
+                </div>
+            </div>
+
+            <div class="moment">
+                <div class="photo-frame">
+                    <img src="1000191098.jpg" alt="Momen Chill" onerror="this.src='https://via.placeholder.com/400x600?text=Foto+Chill'">
+                </div>
+                <div class="text-content">
+                    <h3>Saling Melengkapi</h3>
+                    <p>Zikhy si koko jawa-cina yang penyabar (kadang-kadang). Makasih udah jadi tempat curhat paling aman walaupun responnya suka sok cool!</p>
+                </div>
+            </div>
+
+            <div class="moment">
+                <div class="photo-frame">
+                    <img src="1000191097.jpg" alt="Momen Senja" onerror="this.src='https://via.placeholder.com/600x300?text=Foto+Senja'">
+                </div>
+                <div class="text-content">
+                    <h3>Sunset Vibes</h3>
+                    <p>Menikmati waktu santai, main ayunan, dan ngobrolin hal random. Pemandu map horor paling terpercaya yang pernah ada!</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="typing-container">
+            <div id="typing-text"></div>
+        </div>
+
+        <footer>
+            <p>Happy Valentine's Day, Bestie! <span>❤</span></p>
+        </footer>
+    </div>
+
+    <script>
+        function checkPassword() {
+            const pass = document.getElementById('password-input').value;
+            if (pass === "2023") {
+                const lockScreen = document.getElementById('lock-screen');
+                lockScreen.style.opacity = "0";
+                setTimeout(() => {
+                    lockScreen.style.display = "none";
+                    document.getElementById('envelope-overlay').style.display = "flex";
+                }, 800);
+            } else {
+                document.getElementById('error-msg').style.display = "block";
+            }
+        }
+
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope-overlay');
+            envelope.style.opacity = "0";
+            setTimeout(() => {
+                envelope.style.display = "none";
+                document.getElementById('main-content-wrapper').style.display = "block";
+                startTyping();
+            }, 800);
+        }
+
+        function startTyping() {
+            const text = `Happy Valentine yaa. 
+
+Walaupun identik sama pasangan, menurutku Valentine juga bisa buat ngucapin makasih ke orang-orang berarti, termasuk kamu sebagai bestie-ku.
+
+Makasih udah dengerin curhatan dramatis aku terus kalau main map horror km jadi pemandu map horor yang handal! Kamu koko terpercaya yang bisa diandelin.
+
+Semoga pertemanan kita tetep santai, ga canggung, dan makin banyak momen seru ke depannya.
+
+Happy Valentine's Day, bestie cina sby sokul! ❤️`;
+            
+            let i = 0;
+            const target = document.getElementById('typing-text');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+                    i++;
+                    setTimeout(type, 35);
+                }
+            }
+            type();
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heart-container');
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.classList.add('heart-particle');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
